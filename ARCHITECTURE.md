@@ -50,3 +50,23 @@ Custom image generation, minimal userspace ownership, and boot-to-application Li
 - Add parsed `.config` checks against a real Buildroot output directory.
 - Add bootchart or systemd-analyze style evidence when the target uses systemd.
 - Add HDMI/display and media playback smoke logs from hardware.
+
+<!-- cpp17-solid-implementation:start -->
+## C++17, Design Patterns, and SOLID Implementation
+
+This repository includes a host-buildable C++17 implementation, not only documentation. The implementation applies:
+
+- Strategy pattern for validation rules.
+- Adapter interfaces for input samples and telemetry/reporting.
+- Composite validation for combining safety and readiness checks.
+- Facade orchestration through the project runtime class.
+- SOLID boundaries between profile data, input acquisition, validation, telemetry encoding, and tests.
+<!-- cpp17-solid-implementation:end -->
+
+<!-- deep-architecture-links:start -->
+## Deep Architecture and UML
+
+- [Deep architecture](docs/deep-architecture.md)
+- [Full UML Draw.io source](docs/diagrams/full-system-uml.drawio)
+- [Full UML PNG export](docs/diagrams/full-system-uml.png)
+<!-- deep-architecture-links:end -->
