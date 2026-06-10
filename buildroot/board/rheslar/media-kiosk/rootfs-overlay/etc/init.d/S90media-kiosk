@@ -1,0 +1,19 @@
+#!/bin/sh
+
+case "$1" in
+  start)
+    echo "Starting media kiosk"
+    /usr/bin/media-kiosk --playlist /media/playlist.json &
+    ;;
+  stop)
+    killall media-kiosk 2>/dev/null || true
+    ;;
+  restart)
+    "$0" stop
+    "$0" start
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart}"
+    exit 1
+    ;;
+esac

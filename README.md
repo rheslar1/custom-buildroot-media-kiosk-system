@@ -4,9 +4,7 @@ Lightweight fast-booting Linux distribution built with Buildroot and configured 
 
 ## Portfolio Purpose
 
-This repository is an Embedded Systems project scaffold for the Rheslar portfolio. It is designed to become a hardware-backed project with build output, validation logs, and reviewable implementation evidence.
-
-All generated Embedded Systems repos are C++17-first and are framed around C++ design patterns and SOLID design principles.
+This repository implements a host-testable Buildroot media/kiosk image profile. It validates board defconfig ownership, read-only rootfs with overlay, disabled login paths, display/media packages, kiosk launcher policy, watchdog/restart behavior, and a boot-to-application budget.
 
 ## Stack
 
@@ -31,11 +29,12 @@ ctest --test-dir build --output-on-failure
 
 ## Implementation Slices
 
-- C++17 starter executable that exposes the project identity, stack, and validation target.
-- Small strategy-style readiness check that keeps the scaffold aligned with C++ design patterns.
-- Architecture document with control boundaries, data flow, safety assumptions, and evidence plan.
-- CTest smoke test that keeps source, docs, and CI files present as the repo grows.
-- GitHub Actions workflow for configure, build, executable smoke run, and repository validation.
+- Buildroot defconfig and rootfs overlay examples under `buildroot/board/rheslar/media-kiosk`.
+- Read-only rootfs plus writable overlay policy.
+- Display/media package validation for DRM/KMS, Weston, GStreamer, FFmpeg, and OpenSSL.
+- Single-app kiosk launcher with watchdog and restart-on-failure requirements.
+- Fast boot budget broken into kernel, rootfs, and app phases.
+- CTest coverage for accepted images, writable rootfs rejection, missing media runtime, missing watchdog, and slow boot.
 
 ## Evidence Target
 

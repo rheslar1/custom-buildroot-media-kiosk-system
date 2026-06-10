@@ -1,63 +1,16 @@
-#include <array>
+#include "kiosk/KioskImage.hpp"
+
 #include <iostream>
-#include <string_view>
-
-class IReadinessRule {
- public:
-  virtual ~IReadinessRule() = default;
-  virtual bool passes(std::string_view evidenceTarget) const = 0;
-  virtual std::string_view name() const = 0;
-};
-
-class RequiredEvidenceRule final : public IReadinessRule {
- public:
-  bool passes(std::string_view evidenceTarget) const override {
-    return !evidenceTarget.empty();
-  }
-
-  std::string_view name() const override {
-    return "RequiredEvidenceRule";
-  }
-};
-
-struct ProjectProfile {
-  std::string_view title;
-  std::string_view summary;
-  std::string_view evidenceTarget;
-  std::array<std::string_view, 9> tags;
-};
-
-constexpr ProjectProfile profile{
-  "Custom Buildroot Media/Kiosk System",
-  "Lightweight fast-booting Linux distribution built with Buildroot and configured to launch a single headless or kiosk-style application.",
-  "Custom image generation, minimal userspace ownership, and boot-to-application Linux appliance design.",
-  {
-    "C++17",
-    "C++ Design Patterns",
-    "SOLID",
-    "Buildroot",
-    "Rootfs",
-    "Kernel config",
-    "Fast boot",
-    "Raspberry Pi",
-    "BeagleBone"
-  }
-};
 
 int main() {
-  const RequiredEvidenceRule readinessRule;
+  kiosk::KioskImageValidator validator;
+  kiosk::TextKioskReporter reporter(std::cout);
 
-  std::cout << profile.title << '\n';
-  std::cout << "Summary: " << profile.summary << '\n';
-  std::cout << "Evidence target: " << profile.evidenceTarget << '\n';
-  std::cout << "Readiness rule: " << readinessRule.name() << '\n';
-  std::cout << "SOLID marker: C++17 strategy interface with replaceable readiness rule" << '\n';
-  std::cout << "Stack:";
+  std::cout << "Custom Buildroot Media/Kiosk System\n";
+  std::cout << "Image: read-only Raspberry Pi media kiosk with fast boot budget\n\n";
 
-  for (std::size_t index = 0; index < profile.tags.size(); ++index) {
-    std::cout << ' ' << profile.tags[index] << (index + 1U == profile.tags.size() ? "" : ",");
-  }
-
-  std::cout << '\n';
-  return readinessRule.passes(profile.evidenceTarget) ? 0 : 1;
+  const auto report = validator.validate(
+      kiosk::demoProfile(), kiosk::demoPackages(), kiosk::demoApp(), kiosk::demoBudget());
+  reporter.publish(report);
+  return report.accepted ? 0 : 1;
 }

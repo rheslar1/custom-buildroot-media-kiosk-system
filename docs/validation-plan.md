@@ -1,17 +1,20 @@
 # Validation Plan
 
-## Current Scaffold Checks
+## Current Host Checks
 
 - CMake configure completes.
-- C++17 starter executable builds.
-- Executable prints the project title, SOLID marker, stack, and validation target.
-- CTest verifies the project profile and readiness strategy.
+- C++17 Buildroot kiosk validator builds.
+- Executable accepts the media kiosk image profile.
+- CTest verifies rootfs, media runtime, launcher watchdog, and fast boot gates.
+- GitHub Actions runs configure, build, executable smoke run, and CTest.
 
 ## Hardware Evidence To Add
 
-- Board, simulator, or bus setup photo.
-- Terminal output from the first successful run.
-- Timing, power, memory, or safety measurement relevant to this project.
+- Buildroot build log and final image size.
+- Serial log showing init script launching the kiosk app.
+- Boot-to-application timing capture.
+- Read-only rootfs and overlay mount evidence.
+- Media playback or display smoke-test capture.
 - CI screenshot after the public repository is pushed.
 
 ## Project-Specific Evidence Target
